@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syed Navaid AI Academy | Enroll Now</title>
+  <meta name="description" content="Learn practical AI skills with Syed Navaid AI Academy. Enroll in the course today." />
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --card: #121829;
+      --line: #1f2a44;
+      --text: #e8ecf5;
+      --muted: #9aa6c2;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --success: #22c55e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    .topbar {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff; text-align: center; font-size: 14px; font-weight: 600; padding: 10px 16px;
+    }
+
+    /* Header */
+    header { border-bottom: 1px solid var(--line); }
+    header .container { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+    .logo { font-weight: 800; font-size: 18px; letter-spacing: .3px; }
+    .logo span { color: var(--accent-2); }
+    .secure { font-size: 13px; color: var(--muted); }
+
+    /* Hero + checkout layout */
+    .checkout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; padding: 48px 0; align-items: start; }
+    .eyebrow { display: inline-block; background: rgba(124,92,255,.15); color: #c7b8ff; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 18px; margin-bottom: 24px; }
+    .bullets { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; }
+    .bullets li::before { content: "✓"; color: var(--success); font-weight: 700; margin-right: 10px; }
+
+    .video {
+      aspect-ratio: 16 / 9; width: 100%; border-radius: var(--radius); border: 1px solid var(--line);
+      background: repeating-linear-gradient(45deg, #121829, #121829 12px, #16203a 12px, #16203a 24px);
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px;
+    }
+
+    /* Cart card */
+    .cart {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+      position: sticky; top: 20px;
+    }
+    .cart h2 { font-size: 20px; margin-bottom: 16px; }
+    .timer { background: #2a1420; color: #ff8fa3; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 16px; text-align: center; }
+    .timer strong { font-variant-numeric: tabular-nums; }
+    .item { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+    .item small { color: var(--muted); display: block; }
+    .bump { display: flex; gap: 12px; align-items: flex-start; background: #0f1628; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px; margin: 16px 0; cursor: pointer; }
+    .bump input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); }
+    .bump strong { display: block; }
+    .bump small { color: var(--muted); }
+    .totals { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; padding: 14px 0; }
+    .totals .old { color: var(--muted); text-decoration: line-through; font-weight: 400; font-size: 14px; margin-right: 8px; }
+    form label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+    form input {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: #0b1020; color: var(--text); font-size: 15px;
+    }
+    form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .btn {
+      width: 100%; margin-top: 18px; padding: 16px; border: 0; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; font-size: 17px; font-weight: 700;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .fine { text-align: center; color: var(--muted); font-size: 12px; margin-top: 12px; }
+    .guarantee { margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center; }
+
+    /* Sections */
+    section.block { padding: 56px 0; border-top: 1px solid var(--line); }
+    section.block h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 12px; text-align: center; }
+    section.block > .container > p.sub { color: var(--muted); text-align: center; margin-bottom: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .faq details p { color: var(--muted); margin-top: 10px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+    .sticky-mobile { display: none; }
+
+    @media (max-width: 860px) {
+      .checkout { grid-template-columns: 1fr; padding-top: 28px; }
+      .cart { position: static; }
+      .sticky-mobile {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+        background: var(--card); border-top: 1px solid var(--line); padding: 12px 16px;
+        align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .sticky-mobile .btn { width: auto; margin: 0; padding: 12px 18px; font-size: 15px; }
+      body { padding-bottom: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">Limited seats: early-access pricing ends soon</div>
+
+  <header>
+    <div class="container">
+      <div class="logo">Syed Navaid <span>AI Academy</span></div>
+      <div class="secure">🔒 Secure checkout</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container checkout">
+      <!-- Left: pitch -->
+      <div>
+        <span class="eyebrow">Live + self-paced AI program</span>
+        <h1>Master Practical AI and Build Real Projects in 8 Weeks</h1>
+        <p class="lead">A step-by-step program that takes you from AI basics to shipping working tools, with hands-on projects and direct feedback.</p>
+
+        <div class="video">[ Replace with course intro video embed ]</div>
+
+        <ul class="bullets" style="margin-top:28px">
+          <li>Prompt engineering and AI tool workflows</li>
+          <li>Build chatbots, automations and AI-powered web apps</li>
+          <li>Weekly live Q&amp;A sessions with Syed Navaid</li>
+          <li>Lifetime access to recordings, templates and the community</li>
+          <li>Certificate of completion</li>
+        </ul>
+      </div>
+
+      <!-- Right: cart -->
+      <aside class="cart" id="cart">
+        <h2>Your order</h2>
+        <div class="timer">Early-access price ends in <strong id="countdown">--:--:--</strong></div>
+
+        <div class="item">
+          <div>
+            AI Academy Full Course
+            <small>8 weeks · lifetime access</small>
+          </div>
+          <div>₹<span id="basePrice">4,999</span></div>
+        </div>
+
+        <label class="bump">
+          <input type="checkbox" id="bumpToggle" />
+          <div>
+            <strong>Add Prompt Library Pack (+₹499)</strong>
+            <small>100+ ready-to-use prompts for work and business.</small>
+          </div>
+        </label>
+
+        <div class="totals">
+          <span>Total</span>
+          <span><span class="old">₹9,999</span> ₹<span id="total">4,999</span></span>
+        </div>
+
+        <form id="checkoutForm" onsubmit="return handleSubmit(event)">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" required autocomplete="name" />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+
+          <label for="phone">Phone (WhatsApp)</label>
+          <input id="phone" name="phone" type="tel" required autocomplete="tel" />
+
+          <button class="btn" type="submit">Enroll Now &amp; Pay Securely</button>
+        </form>
+
+        <p class="guarantee">30-day money-back guarantee</p>
+        <p class="fine">Payments are processed by your chosen gateway. Your data is never shared.</p>
+      </aside>
+    </div>
+
+    <!-- Features -->
+    <section class="block">
+      <div class="container">
+        <h2>What you will learn</h2>
+        <p class="sub">A clear path from zero to building with AI.</p>
+        <div class="grid">
+          <div class="card"><h3>Module 1: AI Foundations</h3><p>How modern AI models work and how to use them effectively.</p></div>
+          <div class="card"><h3>Module 2: Prompt Engineering</h3><p>Write prompts that give reliable, high-quality results.</p></div>
+          <div class="card"><h3>Module 3: No-Code Automation</h3><p>Automate repetitive tasks with AI-powered workflows.</p></div>
+          <div class="card"><h3>Module 4: Build an AI App</h3><p>Create and deploy your own AI-powered project.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructor -->
+    <section class="block">
+      <div class="container">
+        <h2>Meet your instructor</h2>
+        <p class="sub">Syed Navaid — AI educator and builder. [Replace with real bio, experience and credentials.]</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <p class="sub">&nbsp;</p>
+        <div class="faq">
+          <details><summary>Do I need coding experience?</summary><p>No. The course starts from basics. Some modules include optional code.</p></details>
+          <details><summary>How long do I have access?</summary><p>Lifetime access to all recordings and course materials.</p></details>
+          <details><summary>What if it is not for me?</summary><p>You can request a full refund within 30 days. [Confirm your refund policy.]</p></details>
+          <details><summary>How do I pay?</summary><p>Secure online payment. [Connect your payment gateway, e.g. Razorpay or Stripe.]</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Syed Navaid AI Academy · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Refund Policy</a>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky buy bar -->
+  <div class="sticky-mobile">
+    <div><strong id="mTotal">₹4,999</strong><div class="fine" style="text-align:left;margin:0">30-day guarantee</div></div>
+    <a class="btn" href="#cart">Enroll Now</a>
+  </div>
+
+  <script>
+    // Price and order bump
+    const base = 4999, bump = 499;
+    const bumpEl = document.getElementById('bumpToggle');
+    const totalEl = document.getElementById('total');
+    const mTotal = document.getElementById('mTotal');
+    function fmt(n) { return n.toLocaleString('en-IN'); }
+    function updateTotal() {
+      const t = base + (bumpEl.checked ? bump : 0);
+      totalEl.textContent = fmt(t);
+      mTotal.textContent = '₹' + fmt(t);
+    }
+    bumpEl.addEventListener('change', updateTotal);
+    updateTotal();
+
+    // Countdown that resets daily (persists in localStorage so refreshes don't reset it)
+    (function countdown() {
+      const key = 'early_access_end';
+      let end = Number(localStorage.getItem(key));
+      if (!end || end < Date.now()) {
+        end = Date.now() + 24 * 3600 * 1000;
+        localStorage.setItem(key, String(end));
+      }
+      const el = document.getElementById('countdown');
+      function tick() {
+        let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+        const h = String(Math.floor(s / 3600)).padStart(2, '0');
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const sec = String(s % 60).padStart(2, '0');
+        el.textContent = `${h}:${m}:${sec}`;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Placeholder submit handler: wire this to your payment gateway / backend
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Checkout not connected yet. Connect this form to your payment gateway (e.g. Razorpay/Stripe) or backend.');
+      return false;
+    }
+  </script>
+</body>
+</html>
